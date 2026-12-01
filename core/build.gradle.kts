@@ -33,10 +33,11 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
-            // pure Kotlin data/protocol model – no platform/coroutines deps in core
+            implementation(libs.kotlinx.coroutines.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
         }
     }
 }
