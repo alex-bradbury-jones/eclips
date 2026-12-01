@@ -4,5 +4,9 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>App needs Bluetooth to connect to Canyon Grizl ECLIPS battery system and control lights.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>App needs Bluetooth peripheral access to display battery status and switch lights.</string>
 </dict>
 </plist>
