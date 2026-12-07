@@ -1,8 +1,6 @@
 package com.alexbj.eclips.ui
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -23,7 +23,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -64,7 +63,8 @@ fun EclipsDashboardApp(
 
     MaterialTheme(colorScheme = darkScheme) {
         Surface(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize(),
             color = DarkBackground
         ) {
             val connectionState by viewModel.connectionState.collectAsState()
@@ -73,6 +73,7 @@ fun EclipsDashboardApp(
 
             Column(
                 modifier = Modifier
+                    .safeDrawingPadding()
                     .fillMaxSize()
                     .padding(16.dp)
                     .verticalScroll(rememberScrollState()),
@@ -179,6 +180,7 @@ private fun ConnectionHeaderCard(
 
             if (connectionState is BleConnectionState.Connected) {
                 OutlinedButton(
+                    modifier = Modifier.safeContentPadding(),
                     onClick = onDisconnectClick,
                     shape = RoundedCornerShape(12.dp)
                 ) {
@@ -186,6 +188,7 @@ private fun ConnectionHeaderCard(
                 }
             } else {
                 Button(
+                    modifier = Modifier.safeContentPadding(),
                     onClick = onConnectClick,
                     colors = ButtonDefaults.buttonColors(containerColor = PrimaryCyan),
                     shape = RoundedCornerShape(12.dp)
@@ -313,6 +316,7 @@ private fun LightControlPanelCard(
                     )
                 }
                 Switch(
+                    modifier = Modifier.safeContentPadding(),
                     checked = telemetry.frontLightOn,
                     onCheckedChange = { onToggleFrontLight() },
                     colors = SwitchDefaults.colors(
@@ -345,6 +349,7 @@ private fun LightControlPanelCard(
                     )
                 }
                 Switch(
+                    modifier = Modifier.safeContentPadding(),
                     checked = telemetry.rearLightOn,
                     onCheckedChange = { onToggleRearLight() },
                     colors = SwitchDefaults.colors(
@@ -383,7 +388,9 @@ private fun TelemetryGridCard(telemetry: EclipsTelemetry) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 MetricItem(label = "SPEED", value = "${telemetry.speedKmH} km/h")
-                MetricItem(label = "FIRMWARE", value = telemetry.firmwareVersion.ifEmpty { "0.1.2" })
+                MetricItem(
+                    label = "FIRMWARE",
+                    value = telemetry.firmwareVersion.ifEmpty { "0.1.2" })
                 MetricItem(label = "DEVICE ID", value = telemetry.uid.ifEmpty { "cps_02" })
             }
         }
